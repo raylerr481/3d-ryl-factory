@@ -31,3 +31,19 @@ As fotografias são de Jakub Zerdzicki via Pexels e são ilustrativas. Verifique
 
 ## Catálogo e vendas
 Os itens e categorias descrevem possibilidades de produção, não estoque confirmado. Preços, materiais, dimensões, prazo, licença comercial dos modelos 3D e disponibilidade devem ser validados antes de anunciar no Mercado Livre.
+
+
+## Aplicativo administrativo (PWA)
+- Acesso: `/app/` após publicar o Worker.
+- Instalável em Android e Windows por navegador compatível.
+- Login por Supabase Auth; somente membros com papel `owner` ou `admin` entram.
+- Cadastro e listagem inicial de produtos com preço, custo, estoque, categoria e publicação.
+- Usa somente a chave pública `sb_publishable_`; nunca colocar a chave `service_role` no navegador.
+- SDK Supabase JS fixado em `2.120.1`.
+- A segurança de dados depende das políticas RLS já ativas no projeto.
+
+## Publicação e validação
+Os arquivos do PWA ficam em `public/app/`. O Worker está configurado para servir os arquivos de `public/`. Depois de publicar o repositório na conta Cloudflare com o Wrangler, abrir `/app/` e testar o login com a conta proprietária. O código foi enviado ao GitHub; isso, por si só, não publica uma nova versão no Cloudflare.
+
+## Próximas etapas
+A versão inicial cobre autenticação administrativa e cadastro de produtos. Ainda faltam o fluxo de pedidos dos clientes, catálogo público ligado ao banco, gestão de produção/insumos e integrações externas (por exemplo, Telegram). Não considerar esses módulos ativos até serem implementados e testados.
