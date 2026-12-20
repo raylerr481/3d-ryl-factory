@@ -1,42 +1,33 @@
-# 3D-Ryl Factory
+# 3D RYL Factory
 
-Site institucional e vitrine comercial para a 3D-Ryl Factory, iniciativa de impressão 3D FDM no Brasil.
+Site comercial independente para impressão 3D FDM no Brasil. O conteúdo público é em português brasileiro e mantém identidade visual roxa/escura alinhada à página WordPress.
 
-## O que já está incluído
+## Canais oficiais
+- WordPress: https://3drylfactory.wordpress.com/
+- Worker planejado: https://3d-ryl-factory.raylerr481.workers.dev
+- Repositório: https://github.com/raylerr481/3d-ryl-factory
 
-- Página responsiva em português brasileiro.
-- Apresentação da marca e da fabricação FDM.
-- Categorias e vitrine inicial com exemplos de produtos.
-- Busca e filtros por categoria.
-- Chamadas para orçamento de produtos e projetos personalizados.
-- Integração preparada para contato via WhatsApp.
-- Estrutura estática, sem banco de dados, sem mensalidade de hospedagem obrigatória.
+## Conteúdo
+- Site responsivo em HTML/CSS/JS.
+- Categorias: decoração, organização, personalizados, utilidades, miniaturas/presentes e protótipos.
+- Processo de orçamento e produção sob encomenda.
+- SEO básico, textos alternativos e créditos de imagem.
+- Sem checkout ou pagamento online nesta versão.
 
-## Configuração antes de divulgar
+## MEI e contato
+A marca comercial exibida é 3D RYL Factory. Os dados cadastrais completos do MEI (nome empresarial/CNPJ) e o telefone/WhatsApp não foram incluídos porque ainda não foram fornecidos nesta configuração. Não publique dados pessoais ou cadastrais sem conferir a exatidão e a finalidade. Depois de receber o número comercial, configure `BUSINESS.whatsapp` no `index.html` com código do país + DDD + número, apenas dígitos (ex.: formato 55 + DDD + número). O botão WhatsApp será ativado automaticamente.
 
-Abra `index.html` e localize:
+## Deploy Cloudflare Workers (assets estáticos)
+O projeto usa `wrangler.jsonc` com assets estáticos em `public/`.
+1. Instale/autentique Wrangler com uma conta Cloudflare autorizada.
+2. Execute `npx wrangler deploy` na raiz do projeto.
+3. Configure o domínio/URL `3d-ryl-factory.raylerr481.workers.dev` no painel Cloudflare se ainda não estiver associado ao Worker.
+4. Para atualizar, publique os commits seguintes com novo deploy.
 
-```js
-const STORE_CONFIG = { whatsapp: "", mercadoLivre: "" };
-```
+O conector Cloudflare não está disponível nesta sessão; portanto, o código e a configuração ficam versionados no GitHub, mas o Worker ainda precisa ser implantado/autorizado na conta Cloudflare.
 
-Preencha `whatsapp` com código do país + DDD + número, somente dígitos. Exemplo de formato: `5551999999999`.
+## Imagens
+As fotografias são de Jakub Zerdzicki via Pexels e são ilustrativas. Verifique os termos atuais da licença Pexels e mantenha atribuição/crédito. Substitua por fotos próprias dos produtos à medida que o catálogo real for produzido.
 
-O campo `mercadoLivre` fica reservado para o link da loja/perfil do vendedor. Nesta primeira versão não há checkout, cobrança ou integração automática de pedidos; os botões direcionam para orçamento via WhatsApp.
-
-## Publicar gratuitamente com GitHub Pages
-
-1. Abra **Settings → Pages** neste repositório.
-2. Em **Build and deployment**, escolha **Deploy from a branch**.
-3. Selecione a branch **main** e a pasta **/(root)**.
-4. Salve e aguarde a publicação.
-5. O endereço padrão será `https://raylerr481.github.io/3d-ryl-factory/`.
-
-## Importante sobre o catálogo
-
-Os seis itens são exemplos de linhas de produto, não confirmação de estoque. Atualize textos, imagens, preços, dimensões, materiais e prazos quando os produtos reais estiverem definidos. Verifique também licenças comerciais dos arquivos 3D usados na fabricação e as regras aplicáveis aos produtos anunciados.
-
-## Estrutura
-
-- `index.html` — site completo (estilos e interações incluídos).
-- `README.md` — documentação e instruções de publicação.
+## Catálogo e vendas
+Os itens e categorias descrevem possibilidades de produção, não estoque confirmado. Preços, materiais, dimensões, prazo, licença comercial dos modelos 3D e disponibilidade devem ser validados antes de anunciar no Mercado Livre.
