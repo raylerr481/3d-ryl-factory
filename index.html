@@ -17,6 +17,7 @@
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="#inicio"><span class="brand-mark">3D</span><span>3D-Ryl Factory<small>IDEIAS QUE VIRAM PRODUTOS</small></span></a>
 <nav class="navlinks"><a href="#categorias">Categorias</a><a href="#catalogo">Catálogo</a><a href="#personalizados">Personalizados</a><a href="#sobre">Sobre</a></nav>
+<a class="btn ghost" id="marketplaceLink" href="#" hidden>Ver no Mercado Livre ↗</a>
 <a class="btn" href="#contato">Fazer orçamento <span>↗</span></a>
 </div></header>
 <main>
@@ -60,6 +61,8 @@ const waLink = (message) => {
   window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank", "noopener");
 };
 document.getElementById("year").textContent = new Date().getFullYear();
+const marketplaceLink = document.getElementById("marketplaceLink");
+if (STORE_CONFIG.mercadoLivre) { marketplaceLink.href = STORE_CONFIG.mercadoLivre; marketplaceLink.target = "_blank"; marketplaceLink.rel = "noopener"; marketplaceLink.hidden = false; }
 let activeFilter = "todos";
 const cards = [...document.querySelectorAll(".product")];
 function applyFilters(){
